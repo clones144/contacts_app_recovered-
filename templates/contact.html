@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header>
+      <form method="get" class="filters">
+        <label>
+          <input type="checkbox" name="with_photo" value="1" {% if filters.with_photo %}checked{% endif %}>
+          Has photo
+        </label>
+        <label>
+          <input type="checkbox" name="with_email" value="1" {% if filters.with_email %}checked{% endif %}>
+          Has email
+        </label>
+        <label>
+          <input type="checkbox" name="with_phone" value="1" {% if filters.with_phone %}checked{% endif %}>
+          Has phone
+        </label>
+        <label>
+          <input type="checkbox" name="with_facebook" value="1" {% if filters.with_facebook %}checked{% endif %}>
+          Has Facebook page
+        </label>
+        <button type="submit">Apply</button>
+      </form>
+      <div class="nav-buttons">
+        {% set qs = ('?' + query_string) if query_string else '' %}
+        {% if prev_id %}
+          <a class="nav" href="{{ url_for('contact_detail', contact_id=prev_id) }}{{ qs }}">&larr; Previous</a>
+        {% else %}
+          <span class="nav disabled">&larr; Previous</span>
+        {% endif %}
+        {% if next_id %}
+          <a class="nav" href="{{ url_for('contact_detail', contact_id=next_id) }}{{ qs }}">Next &rarr;</a>
+        {% else %}
+          <span class="nav disabled">Next &rarr;</span>
+        {% endif %}
+        <form method="post" action="{{ url_for('delete_contact', contact_id=contact['id']) }}{{ qs }}" onsubmit="return confirm('Delete this contact?');">
+          <button class="danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="photo">
+          {% if contact['photo_path'] %}
+            <img src="{{ url_for('serve_photo', contact_id=contact['id']) }}" alt="Photo of {{ contact['name'] }}">
+          {% else %}
+            <div class="placeholder">No photo</div>
+          {% endif %}
+        </div>
+        <div class="details">
+          <h1>{{ contact['name'] or 'Unnamed contact' }}</h1>
+          <div class="tag-list">
+            {% if contact['instrument_role'] %}<span class="tag">{{ contact['instrument_role'] }}</span>{% endif %}
+            {% if contact['facebook_url'] %}
+              <a class="tag tag-facebook" href="{{ contact['facebook_url'] }}" target="_blank" rel="noopener">Facebook ↗</a>
+            {% endif %}
+          </div>
+          <dl>
+            {% if contact['nickname'] %}
+              <dt>Nickname</dt><dd>{{ contact['nickname'] }}</dd>
+            {% endif %}
+            {% if contact['labels'] %}
+              <dt>Labels</dt><dd>{{ contact['labels'] }}</dd>
+            {% endif %}
+            {% if contact['organization'] %}
+              <dt>Organization</dt><dd>{{ contact['organization'] }}</dd>
+            {% endif %}
+            {% if contact['title'] %}
+              <dt>Title</dt><dd>{{ contact['title'] }}</dd>
+            {% endif %}
+            {% if contact['department'] %}
+              <dt>Department</dt><dd>{{ contact['department'] }}</dd>
+            {% endif %}
+            {% if contact['birthday'] %}
+              <dt>Birthday</dt><dd>{{ contact['birthday'] }}</dd>
+            {% endif %}
+            {% if contact['emails'] %}
+              <dt>Emails</dt><dd><pre>{{ contact['emails'] }}</pre></dd>
+            {% endif %}
+            {% if contact['phones'] %}
+              <dt>Phones</dt><dd><pre>{{ contact['phones'] }}</pre></dd>
+            {% endif %}
+            {% if contact['addresses'] %}
+              <dt>Addresses</dt><dd><pre>{{ contact['addresses'] }}</pre></dd>
+            {% endif %}
+            {% if contact['notes'] %}
+              <dt>Notes</dt><dd><pre>{{ contact['notes'] }}</pre></dd>
+            {% endif %}
+            {% if contact['websites'] %}
+              <dt>Websites</dt><dd><pre>{{ contact['websites'] }}</pre></dd>
+            {% endif %}
+          </dl>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

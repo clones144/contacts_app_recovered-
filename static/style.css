@@ -1,0 +1,195 @@
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #f4f4f4;
+  color: #1f1f1f;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.filters button {
+  border: none;
+  background: #0b4da3;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #444;
+  color: #222;
+  background: #fff;
+}
+
+.nav.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  width: min(100%, 1100px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.photo {
+  flex: 2 1 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  max-width: 520px;
+  background: #fafafa;
+  border-radius: 12px;
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: #777;
+  font-style: italic;
+}
+
+.details {
+  flex: 1 1 360px;
+}
+
+.details h1 {
+  margin: 0 0 8px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tag {
+  margin: 0;
+  padding: 6px 12px;
+  background: #eef5ff;
+  color: #0b4da3;
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+.tag-facebook {
+  background: #eef0ff;
+  color: #2c2f85;
+}
+
+.tag-facebook:hover {
+  background: #dfe3ff;
+}
+
+dl {
+  margin: 0;
+}
+
+dl dt {
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+dl dd {
+  margin: 4px 0 0 0;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 8px;
+  }
+  header {
+    flex-direction: column;
+  }
+  .card {
+    padding: 16px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    border-radius: 12px;
+  }
+  .photo {
+    min-height: 300px;
+    max-width: 100%;
+  }
+}
+
+.nav-buttons form {
+  margin: 0;
+}
+
+button.danger {
+  border: 1px solid #c62828;
+  background: #ffebee;
+  color: #c62828;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button.danger:hover {
+  background: #ffcdd2;
+}
